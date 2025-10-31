@@ -1,1 +1,259 @@
+#include <iostream>
+using namespace std;
+
+class patient
+{
+public:
+	int id;
+	patient* next;
+	patient* prev;
+	patient(int idnum)
+	{
+		id = idnum;
+		next = nullptr;
+		prev = nullptr;
+
+	}
+
+};
+class queueER
+{
+public:
+	patient* head;
+	patient* tail;
+	int length;
+
+	queueER()
+	{
+		
+		head = tail = nullptr;
+		length = 0;
+	}
+	bool isEmpty()
+	{
+		if (length == 0)
+		{
+			return true;
+		}
+		return false;
+	}
+	bool idExists(int val) {
+		patient* temp = head;
+		while (temp != nullptr) {
+			if (temp->id == val)
+			{
+
+				return true;
+			}
+
+			temp = temp->next;
+		}
+		return false;
+	}
+	
+	void AddAtBeginning(int val)
+	{
+	
+		patient* p = new patient(val);
+		patient* temp = head;
+		if (idExists(val))
+		{
+			cout << "Error! The Patient ID already exists, kindly try another ID..." << endl;
+			
+			return;
+		}
+		
+		if (head == nullptr)
+		{
+			head = p;
+			tail = p;
+			length++;
+			return;
+
+		}
+	
+		p->next = head;
+		head->prev = p;
+		head = p;
+		length++;
+		return;
+
+	}
+	void display()
+	{
+		if (isEmpty())
+		{
+			return;
+		}
+		if (length == 1)
+		{
+			cout << head->id << " <-> NULL " << endl;
+			return;
+		}
+		patient* temp = head;
+		while (temp != nullptr)
+		{
+			cout << temp->id << " <-> ";
+			temp = temp->next;
+
+		}
+		cout << " NULL " << endl;
+		return;
+	}
+	void AddAtEnd(int val)
+	{
+	
+		if (idExists(val))
+		{
+			cout << "Error! The Patient ID already exists, kindly try another ID..." << endl;
+			return;
+		}
+		patient* p = new patient(val);
+		patient* temp = head;
+
+		if (head == nullptr)
+		{
+			head = p;
+			tail = p;
+			length++;
+			return;
+
+		}
+		tail->next = p;
+		p->prev = tail;
+		tail = p;
+		length++;
+		return;
+	}
+	void AddAtAnyPos(int pos, int val)
+	{
+		if (idExists(val))
+		{
+			cout << "Error! The Patient ID already exists, kindly try another ID..." << endl;
+			return;
+		}
+
+		if (pos == 1)
+		{
+			AddAtBeginning(val);	
+			return;
+		}
+
+		if (pos == length + 1)
+		{
+			AddAtEnd(val);
+			return;
+		}
+
+		
+		if (pos < 1 || pos >(length + 1))
+		{
+			cout << "You have entered a wrong position and by default you will be place at last position now..." << endl;
+			AddAtEnd(val);
+			return;
+		}
+		patient* p = new patient(val);
+		patient* temp = head;
+		while (temp != nullptr)
+		{
+			if (temp->id == p->id)
+			{
+				cout << "Error! The Patient id already exists, Kindly try another ID for the patient..." << endl;
+				delete p;
+				return;
+			}
+			temp = temp->next;
+
+		}
+
+		temp = head;
+		for (int i = 1; i < (pos - 1); i++)
+		{
+			temp = temp->next;
+		}
+		p->next = temp->next;
+		p->prev = temp;
+		temp->next->prev = p;
+		temp->next = p;
+			
+		length++;
+		return;
+
+		
+	}
+	void RemoveFromBeg()
+	{
+		if (isEmpty())
+		{
+			cout << "There are no paitents in the Emergency room..." << endl;
+			return;
+		}
+		if (length == 1)
+		{
+			cout << "There is only 1 patient in the room..." << endl;
+			delete head;
+			head = nullptr;
+			tail = nullptr;
+			length = 0;
+			return;
+			
+		}
+		patient* temp = head;
+		head = temp->next;
+		head->prev = nullptr;	
+		cout << "Patient with ID " << temp->id << " has been removed from the emergency room..." << endl;
+		delete temp;
+		length--;
+		return;
+
+
+	}
+	~queueER()
+	{
+		if (isEmpty())
+			return;
+
+		patient* temp = head;
+		while (temp != nullptr)
+		{
+			patient* remove = temp->next;
+			delete temp;
+			temp = remove;
+		}
+
+		head = nullptr;
+		tail = nullptr;
+		length = 0;
+
+	}
+
+};
+
+
+
+int main()
+
+{	
+	queueER l1;
+	l1.AddAtBeginning(4);
+	l1.AddAtBeginning(3);
+	l1.AddAtBeginning(1);
+	l1.AddAtBeginning(4);
+	l1.AddAtBeginning(8);
+	l1.display();
+	l1.AddAtEnd(2);
+	l1.AddAtEnd(2);
+	l1.AddAtEnd(87);
+	l1.AddAtAnyPos(3, 86);
+	l1.AddAtAnyPos(7, 86);
+	l1.AddAtAnyPos(7, 122);
+	l1.AddAtAnyPos(1, 323);
+	l1.display();
+	l1.RemoveFromBeg();
+	l1.display();
+
+
+	return 0;
+}
+
 
